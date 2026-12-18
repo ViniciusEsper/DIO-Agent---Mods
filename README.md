@@ -57,6 +57,7 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Ensina a analisar vulnerabilidades, avaliar riscos e aplicar boas práticas defensivas | "Me ajuda a entender essa vulnerabilidade e como corrigir?" |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
 
@@ -103,6 +104,25 @@ Quero escolher meu próximo passo na Carreira AI Builder.
 - Meu objetivo: [ex: mudar de carreira, tirar uma ideia do papel]
 ```
 
+**🛡️ Análise de vulnerabilidades**
+
+```
+Quero analisar uma vulnerabilidade ou dúvida de segurança de forma defensiva.
+- Sistema ou contexto: [ex: API de login em ambiente de estudo]
+- Tecnologia envolvida: [ex: Python, SQLite, Linux]
+- Problema ou dúvida: [descreva a falha, CVE ou comportamento observado]
+```
+
+---
+
+## 🛡️ Upgrades adicionados
+
+Esta versão inclui melhorias focadas em **segurança da informação defensiva**:
+
+- **Nova skill em `skills/vulnerability-analysis/`:** com o [`SKILL.md`](skills/vulnerability-analysis/SKILL.md) (guia passo a passo seguido pelo agente) e um [`README.md`](skills/vulnerability-analysis/README.md) explicando a skill para pessoas.
+- **Nova base de conhecimento em [`agent/knowledge/security-basics.md`](agent/knowledge/security-basics.md):** reunindo os conceitos de vulnerabilidade, ameaça, risco, a tríade CID (confidencialidade, integridade e disponibilidade) e boas práticas de segurança.
+- **Integração nas instruções do agente:** novo trecho de especialização em segurança em [`agent/persona.md`](agent/persona.md) e registro da skill em [`AGENTS.md`](AGENTS.md) para que o agente saiba quando acioná-la.
+
 ---
 
 ## 🔄 Mantenha o DIO Agent atualizado
@@ -119,9 +139,13 @@ dio-agent/
 ├── AGENTS.md                Definição do agente (lida pelo harness)
 ├── CLAUDE.md                Atalho para o Claude Code
 ├── agent/
-│   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
+│   ├── persona.md           A personalidade e o tom do agente (incluindo especialização em segurança)
+│   └── knowledge/           O que o agente sabe sobre a DIO e fundamentos de segurança
+│       └── security-basics.md   Vulnerabilidade, ameaça, risco, tríade CID e boas práticas
 ├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
+│   └── vulnerability-analysis/
+│       ├── SKILL.md         Guia de análise defensiva de vulnerabilidades para o agente
+│       └── README.md        Explicação da skill para pessoas
 └── docs/
     ├── glossary.md          Glossário de termos
     └── youcom-mcp.md        Como conectar a busca do You.com
